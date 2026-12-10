@@ -20,7 +20,7 @@
   --texto-claro: #C9CEDA;
 
   --largura: 1180px;
-  --respiro: clamp(4.5rem, 9vw, 8rem);
+  --respiro: clamp(4.5rem, 7vw, 6rem);
   --fonte: "Montserrat", system-ui, -apple-system, "Segoe UI", sans-serif;
 }
 
@@ -70,17 +70,17 @@ a:focus:not(:focus-visible), button:focus:not(:focus-visible) { outline: none; }
 .topo__barra { display: flex; align-items: center; justify-content: space-between; height: 84px; }
 .topo__marca img { width: 268px; }
 .topo__nav { display: flex; align-items: center; gap: 2.25rem; font-size: .95rem; font-weight: 500; }
-.topo__nav a { text-decoration: none; color: var(--texto-claro); transition: color .2s; }
+.topo__nav a { text-decoration: none; color: var(--texto-claro); }
 .topo__nav a:hover { color: var(--branco); }
 .topo__nav .topo__contato { color: var(--dourado); border: 1px solid rgba(197, 160, 89, .6); padding: .55rem 1.1rem; border-radius: 999px; }
-.topo__nav .topo__contato:hover { color: var(--noite); background: var(--dourado); }
+.topo__nav .topo__contato:hover { color: var(--dourado-claro); border-color: var(--dourado); }
 .topo__menu-botao { display: none; }
 .menu-fundo { display: none; }
 
 /* ---------- Botões ---------- */
 .botao {
   display: inline-block; text-decoration: none; font-weight: 600; font-size: 1.06rem;
-  padding: 1.1rem 2.1rem; border-radius: 999px; transition: background .2s, color .2s;
+  padding: 1.1rem 2.1rem; border-radius: 999px;
 }
 .botao--dourado { background: var(--dourado); color: var(--noite); }
 .botao--dourado:hover { background: var(--dourado-claro); }
@@ -176,9 +176,9 @@ section h2 { font-size: clamp(1.9rem, 3.4vw, 2.7rem); font-weight: 600; letter-s
 .foto { position: relative; margin: 0; overflow: hidden; border-radius: 0; background: #101A30; }
 .foto picture { position: absolute; inset: 0; }
 /* a foto aparece suavemente quando termina de carregar */
-.foto img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 1; opacity: 0; transition: opacity .5s ease; }
-.foto.carregada img { opacity: 1; }
-.foto--banner img { opacity: 1; transition: none; }   /* fotos do topo aparecem direto, sem surgir aos poucos */
+.foto img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 1; opacity: 0; transition: opacity .9s ease; }
+.foto.carregada.na-tela img { opacity: 1; }
+.foto--banner img, .foto--tela img { opacity: 1; transition: none; }   /* banner e foto do contêiner aparecem direto, sem surgir aos poucos */
 /* enquanto carrega: só um brilho suave, sem texto */
 .foto::before {
   content: ""; position: absolute; inset: 0;
@@ -266,6 +266,16 @@ section h2 { font-size: clamp(1.9rem, 3.4vw, 2.7rem); font-weight: 600; letter-s
 .rodape__base p { margin: 0; }
 .rodape__lema { color: #8E6C2F; font-weight: 500; }
 
+/* ---------- Computador: mesma proporção do celular ----------
+   O banner é um detalhe abaixo do cabeçalho, não a tela inteira; a headline aparece logo em seguida. */
+@media (min-width: 761px) {
+  .banner { aspect-ratio: auto; height: clamp(150px, 22vh, 230px); }
+  .hero { min-height: clamp(440px, calc(100vh - 340px), 620px); padding-block: 3.25rem; }
+  /* planeta grande, cortado embaixo e à direita, como no celular */
+  .hero__orbita { width: min(68vw, 950px); right: max(-22vw, -310px); top: auto; bottom: max(-26vw, -365px); transform: none; }
+  .foto--produto { aspect-ratio: 16 / 10; }
+}
+
 /* ---------- Telas menores ---------- */
 @media (max-width: 960px) {
   .hero { align-items: flex-start; min-height: 0; padding-bottom: 52vw; }
@@ -343,12 +353,6 @@ section h2 { font-size: clamp(1.9rem, 3.4vw, 2.7rem); font-weight: 600; letter-s
   .rodape__grade { grid-template-columns: 1fr; gap: 2rem; padding-block: 3rem 2rem; }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .banner__slide { transition: none; }
-  .foto::before { animation: none; }
-  .foto img { transition: none; }
-  .topo__nav, .topo__nav a, .menu-fundo, .topo__menu-icone, .topo__menu-icone::before, .topo__menu-icone::after { transition: none !important; }
-  html { scroll-behavior: auto; }
 }
 
 /* Links legais no rodapé */

@@ -261,7 +261,7 @@ const TERRA_RLE = '89,25,3,41,1,8,193;84,27,2,51,34,8,21,3,42,7,81;84,23,7,47,30
     if (!visivel) return;
     const k = 1 - Math.exp(-dt * 4);           // suavização independente da taxa de quadros
     rolagem += (window.scrollY - rolagem) * k;
-    if (!calmo) tempo.value += dt;
+    tempo.value += dt;
     posicionar();
     renderer.render(cena, camera);
   }

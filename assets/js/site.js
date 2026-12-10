@@ -14,19 +14,20 @@
   });
 
   // fotos: aparecem suavemente ao carregar; se faltarem, mostra o aviso do espaço
+  // As fotos surgem suavemente (fade in) quando chegam à tela; as do banner e a do contêiner aparecem direto.
+  var vigia = 'IntersectionObserver' in window ? new IntersectionObserver(function (itens) {
+    itens.forEach(function (it) { if (it.isIntersecting) { it.target.classList.add('na-tela'); vigia.unobserve(it.target); } });
+  }, { rootMargin: '0px 0px -10% 0px' }) : null;
   document.querySelectorAll('.foto img').forEach(function (img) {
     var foto = img.closest('.foto');
+    var direta = foto.classList.contains('foto--banner') || foto.classList.contains('foto--tela');
+    if (vigia && !direta) vigia.observe(foto); else foto.classList.add('na-tela');
     var ok = function () { foto.classList.add('carregada'); };
     var falhou = function () { foto.classList.add('sem-foto'); img.remove(); };
     if (img.complete) { img.naturalWidth ? ok() : falhou(); }
     else { img.addEventListener('load', ok); img.addEventListener('error', falhou); }
   });
 
-  // respeita quem prefere menos movimento (globo simples em SVG)
-  var orbita = document.querySelector('.orbita');
-  if (orbita && window.matchMedia('(prefers-reduced-motion: reduce)').matches && orbita.pauseAnimations) {
-    orbita.pauseAnimations();
-  }
 
   // menu no celular: painel que desliza da direita
   var botao = document.querySelector('.topo__menu-botao');
@@ -55,7 +56,6 @@
   var slides = banner.querySelectorAll('.banner__slide');
   var pontos = banner.querySelectorAll('.banner__pontos button');
   var total = slides.length, atual = 0, timer = null, timerSetas = null;
-  var calmo = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var INTERVALO = 4000, SETAS = 3000;
 
   function ir(i) {
@@ -66,7 +66,7 @@
   function parar() { clearInterval(timer); timer = null; }
   function iniciar() {
     parar();
-    if (calmo || banner.contains(document.activeElement)) return;
+    if (banner.contains(document.activeElement)) return;
     timer = setInterval(function () { ir(atual + 1); }, INTERVALO);
   }
   function mostrarSetas() {
@@ -123,4 +123,48 @@
   document.addEventListener('visibilitychange', function () { document.hidden ? parar() : iniciar(); });
 
   ir(0); iniciar();
+})();
+
+// Links internos (menu e botões): rolagem suave feita pelo próprio site, quadro a quadro.
+// Não depende da rolagem suave do navegador, que alguns computadores desligam.
+(function () {
+  var raiz = document.documentElement, animacao = null;
+  function topoDe(alvo) {
+    var cabecalho = document.querySelector('.topo');
+    var folga = cabecalho ? cabecalho.getBoundingClientRect().height + 4 : 0;
+    return Math.max(0, alvo.getBoundingClientRect().top + window.pageYOffset - folga);
+  }
+  function rolarAte(y) {
+    var inicio = window.pageYOffset, distancia = y - inicio;
+    if (Math.abs(distancia) < 2) return;
+    var duracao = Math.min(1100, 380 + Math.abs(distancia) * 0.22), t0 = null;
+    var suave = function (t) { return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; };
+    if (animacao) cancelAnimationFrame(animacao);
+    raiz.style.scrollBehavior = 'auto';
+    function passo(agora) {
+      if (t0 === null) t0 = agora;
+      var p = Math.min((agora - t0) / duracao, 1);
+      window.scrollTo(0, inicio + distancia * suave(p));
+      if (p < 1) animacao = requestAnimationFrame(passo); else { animacao = null; raiz.style.scrollBehavior = ''; }
+    }
+    animacao = requestAnimationFrame(passo);
+  }
+  // se a pessoa girar a roda do mouse ou tocar na tela, a animação para
+  ['wheel', 'touchstart'].forEach(function (ev) {
+    window.addEventListener(ev, function () { if (animacao) { cancelAnimationFrame(animacao); animacao = null; raiz.style.scrollBehavior = ''; } }, { passive: true });
+  });
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest ? e.target.closest('a[href*="#"]') : null;
+    if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    var url;
+    try { url = new URL(a.getAttribute('href'), location.href); } catch (erro) { return; }
+    var pagina = function (c) { return c.replace(/index\.html$/, ''); };
+    if (pagina(url.pathname) !== pagina(location.pathname) || !url.hash || url.hash.length < 2) return;
+    var alvo = document.getElementById(decodeURIComponent(url.hash.slice(1)));
+    if (!alvo) return;
+    e.preventDefault();
+    var rolavel = raiz.scrollHeight > window.innerHeight + 2;
+    if (rolavel) rolarAte(topoDe(alvo)); else alvo.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    try { history.replaceState(null, '', url.hash); } catch (erro) { /* pré-visualização sem histórico */ }
+  });
 })();
