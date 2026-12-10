@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://cdn.jsdelivr.net; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+  <title>Tyguan · Comércio exterior feito com atenção</title>
+  <meta name="description" content="Tyguan Comércio, Importação e Exportação. Trabalhamos com polipropileno e filme stretch, com transparência, prazos claros e atenção a cada cliente.">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/img/favicon-192.png">
+  <link rel="apple-touch-icon" href="assets/img/favicon-192.png">
+  <link rel="preload" href="assets/fonts/montserrat-latin.woff" as="font" type="font/woff" crossorigin>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="preload" as="image" type="image/webp" href="assets/img/fotos/banner-1-1200.webp" imagesrcset="assets/img/fotos/banner-1-1200.webp 1200w, assets/img/fotos/banner-1-2400.webp 2400w" imagesizes="100vw" fetchpriority="high">
+  <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js" crossorigin>
+</head>
+<body>
+
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+<div class="aviso" role="note">Site oficial da <strong>TYGUAN</strong> <span aria-hidden="true">–</span> Bem-vindo(a)s</div>
+<header class="topo">
+  <div class="topo__barra container">
+    <a class="topo__marca" href="#inicio" aria-label="Tyguan, página inicial">
+      <img src="assets/img/tyguan-logo-cabecalho.png" alt="Tyguan Comércio, Importação e Exportação LTDA" width="640" height="157">
+    </a>
+    <button class="topo__menu-botao" type="button" aria-expanded="false" aria-controls="menu">
+      <span class="sr">Abrir menu</span>
+      <span class="topo__menu-icone" aria-hidden="true"></span>
+    </button>
+    <nav id="menu" class="topo__nav" aria-label="Principal">
+      <a href="#a-tyguan">A Tyguan</a>
+      <a href="#produtos">Produtos</a>
+      <a href="#como-trabalhamos">Como trabalhamos</a>
+      <a class="topo__contato" href="#contato">Fale conosco</a>
+    </nav>
+  </div>
+  <div class="menu-fundo" aria-hidden="true"></div>
+</header>
+
+<main id="conteudo">
+
+  <!-- BANNER: 3 fotos que se alternam -->
+  <section class="banner" aria-roledescription="carrossel" aria-label="Destaques da Tyguan">
+    <div class="banner__trilho">
+      <div class="banner__slide ativo" role="group" aria-roledescription="slide" aria-label="1 de 3">
+        <figure class="foto foto--banner">
+          <picture><source type="image/webp" srcset="assets/img/fotos/banner-1-1200.webp 1200w, assets/img/fotos/banner-1-2400.webp 2400w" sizes="100vw"><img src="assets/img/fotos/banner-1.jpg" alt="Navio porta-contêineres navegando em mar aberto ao pôr do sol" fetchpriority="high" decoding="sync" draggable="false"></picture>
+          <figcaption class="foto__vazia"><span class="foto__rotulo">Espaço para foto: banner 1</span><span class="foto__arquivo">assets/img/fotos/banner-1.jpg · 2400×800 px</span></figcaption>
+        </figure>
+      </div>
+      <div class="banner__slide" role="group" aria-roledescription="slide" aria-label="2 de 3">
+        <figure class="foto foto--banner">
+          <picture><source type="image/webp" srcset="assets/img/fotos/banner-2-1200.webp 1200w, assets/img/fotos/banner-2-2400.webp 1376w" sizes="100vw"><img src="assets/img/fotos/banner-2.jpg" alt="Porto com guindastes e navio porta-contêineres atracado" decoding="async" draggable="false"></picture>
+          <figcaption class="foto__vazia"><span class="foto__rotulo">Espaço para foto: banner 2</span><span class="foto__arquivo">assets/img/fotos/banner-2.jpg · 2400×800 px</span></figcaption>
+        </figure>
+      </div>
+      <div class="banner__slide" role="group" aria-roledescription="slide" aria-label="3 de 3">
+        <figure class="foto foto--banner">
+          <picture><source type="image/webp" srcset="assets/img/fotos/banner-3-1200.webp 1200w, assets/img/fotos/banner-3-2400.webp 2400w" sizes="100vw"><img src="assets/img/fotos/banner-3.jpg" alt="Balsa carregada de contêineres em um rio próximo ao porto" decoding="async" draggable="false"></picture>
+          <figcaption class="foto__vazia"><span class="foto__rotulo">Espaço para foto: banner 3</span><span class="foto__arquivo">assets/img/fotos/banner-3.jpg · 2400×800 px</span></figcaption>
+        </figure>
+      </div>
+    </div>
+    <button class="banner__seta banner__seta--ant" type="button" aria-label="Foto anterior"><span aria-hidden="true"></span></button>
+    <button class="banner__seta banner__seta--prox" type="button" aria-label="Próxima foto"><span aria-hidden="true"></span></button>
+    <div class="banner__pontos" role="tablist" aria-label="Escolher foto">
+      <button type="button" role="tab" aria-label="Foto 1" aria-selected="true"></button>
+      <button type="button" role="tab" aria-label="Foto 2" aria-selected="false"></button>
+      <button type="button" role="tab" aria-label="Foto 3" aria-selected="false"></button>
+    </div>
+  </section>
+
+  <!-- TOPO / HERO -->
+  <section class="hero" id="inicio">
+    <div class="hero__grade container">
+      <div class="hero__texto">
+        <h1><span>Comércio exterior</span> <span>feito com atenção.</span></h1>
+        <p class="hero__apoio">Somos uma empresa de importação e exportação. Trabalhamos com polipropileno e filme stretch, sempre com transparência, prazos claros e atenção a cada cliente.</p>
+        <div class="hero__acoes">
+          <a class="botao botao--dourado" href="#a-tyguan">Conheça a Tyguan</a>
+          <a class="botao botao--linha" href="#contato">Fale conosco</a>
+        </div>
+      </div>
+
+      <!-- Órbita: ecoa o anel do símbolo da marca -->
+      <div class="hero__orbita" aria-hidden="true">
+        <svg viewBox="0 0 600 600" class="orbita">
+          <defs>
+            <linearGradient id="ouro" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#EBD39A"/>
+              <stop offset=".55" stop-color="#C5A059"/>
+              <stop offset="1" stop-color="#8E6C2F"/>
+            </linearGradient>
+            <radialGradient id="esfera" cx=".38" cy=".32" r=".75">
+              <stop offset="0" stop-color="#18233F"/>
+              <stop offset=".6" stop-color="#0F1830"/>
+              <stop offset="1" stop-color="#0B1220"/>
+            </radialGradient>
+          </defs>
+          <!-- anéis de rota (parte de trás), inclinados como o anel do logo -->
+          <g transform="rotate(-24 300 300)">
+            <ellipse class="orbita__anel orbita__anel--1" cx="300" cy="300" rx="270" ry="92" fill="none" stroke="url(#ouro)" stroke-width="3"/>
+            <ellipse class="orbita__anel orbita__anel--2" cx="300" cy="300" rx="238" ry="128" fill="none" stroke="#C5A059" stroke-opacity=".35" stroke-width="1.2" stroke-dasharray="2 7"/>
+          </g>
+          <!-- globo -->
+          <circle cx="300" cy="300" r="168" fill="url(#esfera)"/>
+          <g class="orbita__malha" fill="none" stroke="#2A3550" stroke-width="1">
+            <ellipse cx="300" cy="300" rx="168" ry="56"/>
+            <ellipse cx="300" cy="300" rx="168" ry="112"/>
+            <ellipse cx="300" cy="300" rx="56" ry="168"/>
+            <ellipse cx="300" cy="300" rx="112" ry="168"/>
+            <line x1="132" y1="300" x2="468" y2="300"/>
+            <line x1="300" y1="132" x2="300" y2="468"/>
+          </g>
+          <!-- frente do anel passa à frente do globo -->
+          <g transform="rotate(-24 300 300)">
+            <path class="orbita__frente" d="M30,300 A270,92 0 0 0 570,300" fill="none" stroke="url(#ouro)" stroke-width="3"/>
+            <circle class="orbita__ponto" r="6" fill="#EBD39A"><animateMotion dur="38s" repeatCount="indefinite" path="M570,300 A270,92 0 1 1 30,300 A270,92 0 1 1 570,300"/></circle>
+            <circle class="orbita__ponto" r="4" fill="#C5A059"><animateMotion dur="38s" begin="-19s" repeatCount="indefinite" path="M538,300 A238,128 0 1 1 62,300 A238,128 0 1 1 538,300"/></circle>
+          </g>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- A TYGUAN -->
+  <section class="sobre" id="a-tyguan">
+    <div class="sobre__grade container">
+      <h2>A Tyguan</h2>
+      <div class="sobre__texto">
+        <p>A Tyguan aproxima fornecedores de outros países e indústrias que precisam de matéria-prima de qualidade. Cuidamos da negociação, da documentação e do transporte, e mantemos o cliente informado em cada etapa.</p>
+        <p>Preferimos poucas promessas e muito acompanhamento. Cada pedido recebe a mesma atenção, do primeiro contato até a entrega.</p>
+      </div>
+    </div>
+    <ul class="valores container" aria-label="Como nos comportamos">
+      <li>
+        <h3>Transparência</h3>
+        <p>Preços, condições e documentos apresentados com clareza, antes de qualquer compromisso.</p>
+      </li>
+      <li>
+        <h3>Prazos claros</h3>
+        <p>Informamos o prazo real de cada embarque e avisamos se algo mudar no caminho.</p>
+      </li>
+      <li>
+        <h3>Atenção a cada cliente</h3>
+        <p>Um contato direto acompanha o seu pedido do começo ao fim.</p>
+      </li>
+    </ul>
+  </section>
+
+  <!-- FOTO EM TELA CHEIA: contêiner -->
+  <figure class="foto foto--tela">
+            <picture><source type="image/webp" srcset="assets/img/fotos/container-tyguan-1200.webp 1200w, assets/img/fotos/container-tyguan-2400.webp 2400w" sizes="100vw"><img src="assets/img/fotos/container-tyguan.jpg" alt="Contêiner com a marca Tyguan" loading="eager" decoding="async"></picture>
+            <figcaption class="foto__vazia"><span class="foto__rotulo">Espaço para foto: contêiner com a logo Tyguan</span><span class="foto__arquivo">assets/img/fotos/container-tyguan.jpg · 2400×1350 px</span></figcaption>
+          </figure>
+
+  <!-- PRODUTOS -->
+  <section class="produtos" id="produtos">
+    <div class="container">
+      <h2>Produtos</h2>
+      <p class="secao__intro">Hoje trabalhamos com duas linhas. Cada pedido é ajustado à necessidade de quem compra.</p>
+
+      <div class="produtos__lista">
+        <article class="produto">
+          <figure class="foto foto--produto">
+            <picture><source type="image/webp" srcset="assets/img/fotos/polipropileno-600.webp 600w, assets/img/fotos/polipropileno-1200.webp 1200w" sizes="(max-width: 760px) 92vw, 560px"><img src="assets/img/fotos/polipropileno.jpg" alt="Grânulos de polipropileno" loading="lazy" decoding="async"></picture>
+            <figcaption class="foto__vazia"><svg class="produto__desenho" viewBox="0 0 240 160" aria-hidden="true">
+            <!-- grânulos de polipropileno -->
+            <g fill="#F2F2F5" stroke="#122354" stroke-width="2">
+              <ellipse cx="62" cy="104" rx="16" ry="11"/><ellipse cx="98" cy="118" rx="16" ry="11"/>
+              <ellipse cx="134" cy="102" rx="16" ry="11"/><ellipse cx="170" cy="116" rx="16" ry="11"/>
+              <ellipse cx="80" cy="80" rx="16" ry="11"/><ellipse cx="116" cy="88" rx="16" ry="11"/>
+              <ellipse cx="152" cy="76" rx="16" ry="11"/><ellipse cx="190" cy="92" rx="16" ry="11"/>
+              <ellipse cx="100" cy="56" rx="16" ry="11"/><ellipse cx="138" cy="52" rx="16" ry="11"/>
+            </g>
+            <g fill="#C5A059"><ellipse cx="116" cy="88" rx="16" ry="11"/><ellipse cx="170" cy="116" rx="16" ry="11"/></g>
+          </svg><span class="foto__rotulo">Espaço para foto: polipropileno</span><span class="foto__arquivo">assets/img/fotos/polipropileno.jpg · 1200×900 px</span></figcaption>
+          </figure>
+          <h3>Polipropileno (PP)</h3>
+          <p>Resina termoplástica usada na produção de embalagens, peças injetadas, fibras e filmes.</p>
+          <p class="produto__consulta">O tipo e a forma de entrega são definidos com você, de acordo com a sua aplicação. <a href="#contato">Fale com a gente</a></p>
+        </article>
+
+        <article class="produto">
+          <figure class="foto foto--produto">
+            <picture><source type="image/webp" srcset="assets/img/fotos/filme-stretch-600.webp 600w, assets/img/fotos/filme-stretch-1200.webp 1200w" sizes="(max-width: 760px) 92vw, 560px"><img src="assets/img/fotos/filme-stretch.jpg" alt="Rolos de filme stretch transparente" loading="lazy" decoding="async"></picture>
+            <figcaption class="foto__vazia"><svg class="produto__desenho" viewBox="0 0 240 160" aria-hidden="true">
+            <!-- rolo de filme stretch -->
+            <g stroke="#122354" stroke-width="2">
+              <path d="M60,50 L180,50 A16,30 0 0 1 180,110 L60,110" fill="#F2F2F5"/>
+              <ellipse cx="60" cy="80" rx="16" ry="30" fill="#FFFFFF"/>
+              <ellipse cx="60" cy="80" rx="6" ry="11" fill="#C5A059"/>
+              <path d="M180,110 C196,112 206,122 214,138 L170,138 C166,128 160,118 150,110" fill="#FFFFFF" stroke-opacity=".6"/>
+            </g>
+            <g stroke="#C5A059" stroke-width="1.5" stroke-opacity=".7">
+              <line x1="80" y1="58" x2="170" y2="58"/><line x1="80" y1="68" x2="174" y2="68"/>
+            </g>
+          </svg><span class="foto__rotulo">Espaço para foto: filme stretch</span><span class="foto__arquivo">assets/img/fotos/filme-stretch.jpg · 1200×900 px</span></figcaption>
+          </figure>
+          <h3>Filme stretch transparente em rolo</h3>
+          <p>Filme esticável para envolver e proteger cargas paletizadas durante o armazenamento e o transporte.</p>
+          <p class="produto__consulta">As medidas do rolo são definidas com você, de acordo com a sua operação. <a href="#contato">Fale com a gente</a></p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMO TRABALHAMOS (é uma sequência, por isso numerada) -->
+  <section class="processo" id="como-trabalhamos">
+    <div class="container">
+      <h2>Como trabalhamos</h2>
+      <ol class="processo__passos">
+        <li>
+          <h3>Conversa inicial</h3>
+          <p>Entendemos o produto, a quantidade e o prazo de que você precisa.</p>
+        </li>
+        <li>
+          <h3>Proposta</h3>
+          <p>Apresentamos origem, condições e prazo estimado, sem letras miúdas.</p>
+        </li>
+        <li>
+          <h3>Importação</h3>
+          <p>Cuidamos da compra, da documentação e do transporte internacional.</p>
+        </li>
+        <li>
+          <h3>Entrega</h3>
+          <p>Acompanhamos a carga até o destino combinado e seguimos à disposição.</p>
+        </li>
+      </ol>
+      <figure class="foto foto--faixa foto--processo">
+            <picture><source type="image/webp" srcset="assets/img/fotos/porto-logistica-700.webp 700w, assets/img/fotos/porto-logistica-1376.webp 1376w" sizes="(max-width: 760px) 100vw, 1200px"><img src="assets/img/fotos/porto-logistica.jpg" alt="Armazém com paletes envolvidos em filme stretch e, ao fundo, o pátio do porto com contêineres" width="1376" height="573" loading="lazy" decoding="async"></picture>
+            <figcaption class="foto__vazia"><span class="foto__rotulo">Espaço para foto: porto ou logística</span><span class="foto__arquivo">assets/img/fotos/porto-logistica.jpg · 2400×1000 px</span></figcaption>
+          </figure>
+    </div>
+  </section>
+
+  <!-- CONTATO -->
+  <section class="contato" id="contato">
+    <div class="contato__grade container">
+      <div>
+        <h2>Fale conosco</h2>
+        <p>Conte o que você precisa. Respondemos em horário comercial.</p>
+      </div>
+      <ul class="contato__canais">
+        <li><span class="contato__rotulo">Comercial</span><a class="email" data-u="importacao" data-d="tyguan.com.br" href="index.html#contato">importacao [arroba] tyguan.com.br</a></li>
+        <li><span class="contato__rotulo">Fornecimento</span><a class="email" data-u="supplier" data-d="tyguan.com.br" href="index.html#contato">supplier [arroba] tyguan.com.br</a></li>
+        <li><span class="contato__rotulo">Telefone e WhatsApp</span><a href="https://wa.me/5519997147941" target="_blank" rel="noopener noreferrer">+55 19 99714-7941</a></li>
+        <li><span class="contato__rotulo">Endereço</span><span>Rua Orlando Pavan, 149, sala 05 · Jardim Rosolém<br>Hortolândia/SP · CEP 13185-300</span></li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+
+<footer class="rodape">
+  <div class="rodape__grade container">
+    <div class="rodape__marca">
+      <img src="assets/img/tyguan-logo-rodape.png" alt="Tyguan Comércio, Importação e Exportação" width="560" height="137">
+      <p>Importação e exportação de polipropileno e filme stretch, com transparência, prazos claros e atenção a cada cliente.</p>
+    </div>
+    <nav class="rodape__coluna" aria-label="Rodapé">
+      <h2>Navegação</h2>
+      <ul>
+        <li><a href="#a-tyguan">A Tyguan</a></li>
+        <li><a href="#produtos">Produtos</a></li>
+        <li><a href="#como-trabalhamos">Como trabalhamos</a></li>
+        <li><a href="#contato">Fale conosco</a></li>
+      </ul>
+    </nav>
+    <div class="rodape__coluna">
+      <h2>Contato</h2>
+      <ul>
+        <li><span>Comercial</span><a class="email" data-u="importacao" data-d="tyguan.com.br" href="index.html#contato">importacao [arroba] tyguan.com.br</a></li>
+        <li><span>Fornecimento</span><a class="email" data-u="supplier" data-d="tyguan.com.br" href="index.html#contato">supplier [arroba] tyguan.com.br</a></li>
+        <li><span>Telefone e WhatsApp</span><a href="https://wa.me/5519997147941" target="_blank" rel="noopener noreferrer">+55 19 99714-7941</a></li>
+      </ul>
+    </div>
+    <div class="rodape__coluna">
+      <h2>Empresa</h2>
+      <ul>
+        <li>Tyguan Comercial Ltda</li>
+        <li>CNPJ 67.031.553/0001-82</li>
+        <li>Rua Orlando Pavan, 149, sala 05<br>Jardim Rosolém, Hortolândia/SP<br>CEP 13185-300</li>
+      </ul>
+    </div>
+  </div>
+  <div class="rodape__base">
+    <div class="container rodape__base-grade">
+      <p>© <span id="ano">2026</span> Tyguan Comercial Ltda. Todos os direitos reservados.</p>
+      <nav class="rodape__legal" aria-label="Documentos legais"><a href="termos.html">Termos de uso</a><a href="privacidade.html">Política de privacidade</a><a href="cookies.html">Política de cookies</a></nav>
+      <p class="rodape__lema">Conectando mercados. Gerando valor.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/globo.js"></script>
+<script src="assets/js/site.js" defer></script>
+</body>
+</html>
