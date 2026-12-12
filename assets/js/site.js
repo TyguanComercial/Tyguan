@@ -165,6 +165,27 @@
     e.preventDefault();
     var rolavel = raiz.scrollHeight > window.innerHeight + 2;
     if (rolavel) rolarAte(topoDe(alvo)); else alvo.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    try { history.replaceState(null, '', url.hash); } catch (erro) { /* pré-visualização sem histórico */ }
+  });
+})();
+
+// Ao entrar no site, a página abre sempre no começo (faixa de boas-vindas e banner).
+// Nada rola sozinho: o navegador não volta para a posição anterior e um endereço com #seção
+// só é seguido quando a pessoa veio de um clique dentro do próprio site.
+(function () {
+  try { if ('scrollRestoration' in history) history.scrollRestoration = 'manual'; } catch (erro) { /* sem histórico */ }
+  var veioDoSite = false;
+  try { veioDoSite = !!document.referrer && new URL(document.referrer).origin === location.origin; } catch (erro) { /* sem referência */ }
+  if (location.hash && !veioDoSite) {
+    try { history.replaceState(null, '', location.pathname + location.search); } catch (erro) { /* pré-visualização */ }
+  }
+  if (!location.hash) {
+    window.scrollTo(0, 0);
+    // se algo empurrou a página durante o carregamento e a pessoa ainda não mexeu, volta ao começo
+    window.addEventListener('load', function () {
+      if (!location.hash && window.pageYOffset > 0 && !document.documentElement.dataset.rolou) window.scrollTo(0, 0);
+    });
+  }
+  ['wheel', 'touchstart', 'keydown', 'click'].forEach(function (ev) {
+    window.addEventListener(ev, function () { document.documentElement.dataset.rolou = '1'; }, { passive: true, once: true });
   });
 })();
