@@ -1,13 +1,8 @@
-/* Tyguan · folha de estilo
-   Paleta aprovada: azul-noite #0B1220, azul-marinho #122354, dourado #C5A059,
-   cinza grafite #6B7177, off-white #F2F2F5. Tipografia: Montserrat. */
 
-/* Montserrat hospedada no próprio site (licença SIL OFL, ver assets/fonts) */
 @font-face {
   font-family: "Montserrat"; src: url("../fonts/montserrat-latin.woff") format("woff");
   font-weight: 100 900; font-style: normal; font-display: swap;
 }
-
 :root {
   --noite: #0B1220;
   --marinho: #122354;
@@ -18,12 +13,10 @@
   --nevoa: #F2F2F5;
   --branco: #FFFFFF;
   --texto-claro: #C9CEDA;
-
   --largura: 1180px;
   --respiro: clamp(4.5rem, 7vw, 6rem);
   --fonte: "Montserrat", system-ui, -apple-system, "Segoe UI", sans-serif;
 }
-
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: 88px; }
 body {
@@ -39,29 +32,21 @@ img, svg { display: block; max-width: 100%; height: auto; }
 h1, h2, h3 { color: var(--branco); margin: 0; line-height: 1.15; }
 p { margin: 0 0 1em; }
 a { color: inherit; }
-/* sem o bloco azul que o celular desenha ao tocar em links e botões */
 html { -webkit-tap-highlight-color: transparent; }
 a, button { -webkit-tap-highlight-color: transparent; }
 a:focus:not(:focus-visible), button:focus:not(:focus-visible) { outline: none; }
 :focus-visible { outline: 2px solid var(--dourado); outline-offset: 3px; border-radius: 2px; }
-
 .container { width: min(100% - 2.5rem, var(--largura)); margin-inline: auto; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .pular { position: absolute; left: -999px; top: 0; background: var(--dourado); color: var(--noite); padding: .6rem 1rem; z-index: 99; }
 .pular:focus { left: 1rem; top: 1rem; }
-
-/* Marcação dos textos que ainda precisam ser confirmados pelo cliente */
 .pendente { background: rgba(197, 160, 89, .16); color: var(--dourado-claro); padding: 0 .35em; border-radius: 3px; font-style: italic; }
-
-/* ---------- Faixa de aviso (acima do cabeçalho) ---------- */
 .aviso {
   background: var(--branco); color: var(--marinho);
   text-align: center; font-size: .8rem; font-weight: 500; letter-spacing: .01em;
   padding: .45rem 1rem; line-height: 1.3;
 }
-.aviso strong { font-weight: 700; color: #8E6C2F; }  /* dourado mais fechado: legível sobre o branco */
-
-/* ---------- Topo ---------- */
+.aviso strong { font-weight: 700; color: #8E6C2F; }  
 .topo {
   position: sticky; top: 0; z-index: 10;
   background: rgba(11, 18, 32, .97);
@@ -76,8 +61,6 @@ a:focus:not(:focus-visible), button:focus:not(:focus-visible) { outline: none; }
 .topo__nav .topo__contato:hover { color: var(--dourado-claro); border-color: var(--dourado); }
 .topo__menu-botao { display: none; }
 .menu-fundo { display: none; }
-
-/* ---------- Botões ---------- */
 .botao {
   display: inline-block; text-decoration: none; font-weight: 600; font-size: 1.06rem;
   padding: 1.1rem 2.1rem; border-radius: 999px;
@@ -86,19 +69,13 @@ a:focus:not(:focus-visible), button:focus:not(:focus-visible) { outline: none; }
 .botao--dourado:hover { background: var(--dourado-claro); }
 .botao--linha { color: var(--branco); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .35); }
 .botao--linha:hover { box-shadow: inset 0 0 0 1px var(--dourado); color: var(--dourado-claro); }
-
-
-/* ---------- Banner (3 fotos) ---------- */
 .banner { position: relative; overflow: hidden; background: #101A30; aspect-ratio: 3 / 1; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
-/* troca por transição de opacidade: uma foto some enquanto a outra aparece */
 .banner__trilho { position: relative; height: 100%; }
 .banner__slide { position: absolute; inset: 0; opacity: 0; transition: opacity .9s ease; }
 .banner__slide.ativo { opacity: 1; z-index: 1; }
 .foto--banner { height: 100%; border-radius: 0; }
 .foto--banner .foto__vazia { border: 0; }
 .banner img { -webkit-user-drag: none; pointer-events: none; }
-
-/* setas: escondidas; aparecem ao tocar (celular) ou com o mouse em cima (computador) */
 .banner__seta {
   position: absolute; top: 50%; z-index: 3; transform: translateY(-50%);
   width: 46px; height: 46px; border-radius: 50%; border: 0; cursor: pointer;
@@ -115,15 +92,11 @@ a:focus:not(:focus-visible), button:focus:not(:focus-visible) { outline: none; }
   .banner:hover .banner__seta { opacity: 1; visibility: visible; transition: opacity .35s ease, visibility 0s, background-color .2s; }
 }
 .banner__seta:focus-visible { opacity: 1; visibility: visible; }
-
-/* três pontinhos */
 .banner__pontos { position: absolute; left: 0; right: 0; bottom: clamp(.6rem, 2vw, 1.25rem); z-index: 3; display: flex; justify-content: center; gap: .45rem; }
 .banner__pontos button { width: 6px; height: 6px; padding: 0; border: 0; border-radius: 50%; background: rgba(255, 255, 255, .5); cursor: pointer; transition: background-color .3s, transform .3s; }
 .banner__pontos button[aria-selected="true"] { background: #fff; transform: scale(1.25); }
 .banner__pontos button::after { content: ""; position: absolute; inset: -8px; }
 .banner__pontos button { position: relative; }
-
-/* ---------- Hero ---------- */
 .hero {
   position: relative; overflow: hidden;
   min-height: clamp(520px, 78vh, 780px);
@@ -134,7 +107,6 @@ a:focus:not(:focus-visible), button:focus:not(:focus-visible) { outline: none; }
   content: ""; position: absolute; inset: 0; pointer-events: none;
   background: radial-gradient(45% 60% at 92% 50%, rgba(28, 50, 112, .35), transparent 70%);
 }
-/* o texto fica à frente; o globo vai para a direita, parcialmente fora da tela */
 .hero__grade { position: static; display: block; }
 .hero__texto { position: relative; z-index: 2; max-width: 36rem; }
 .hero h1 {
@@ -143,27 +115,20 @@ a:focus:not(:focus-visible), button:focus:not(:focus-visible) { outline: none; }
   letter-spacing: -.025em;
   line-height: 1.05;
 }
-.hero h1 span { display: block; white-space: nowrap; }   /* sempre em duas linhas */
+.hero h1 span { display: block; white-space: nowrap; }   
 .hero__apoio { font-size: clamp(1.05rem, 1.4vw, 1.2rem); max-width: 34em; margin-top: 1.75rem; color: var(--texto-claro); }
 .hero__acoes { display: flex; flex-wrap: wrap; gap: .9rem; margin-top: 2.25rem; }
-
 .hero__orbita {
   position: absolute; z-index: 1; aspect-ratio: 1;
   width: min(84vw, 1180px);
   right: max(-24vw, -330px); top: 50%; transform: translateY(-38%);
 }
 .hero__orbita .orbita { width: 100%; transform: scale(.88); }
-/* globo 3D: quando carrega, substitui o desenho simples */
 .globo3d { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; pointer-events: none; }
 .globo-pronto .orbita { display: none; }
 .orbita__malha { opacity: .7; }
-/* o desenho simples do globo já aparece completo, sem animação de entrada */
-
-/* ---------- Seções ---------- */
 section h2 { font-size: clamp(1.9rem, 3.4vw, 2.7rem); font-weight: 600; letter-spacing: -.015em; }
 .secao__intro { max-width: 40em; margin-top: 1rem; }
-
-/* A Tyguan */
 .sobre { padding-block: var(--respiro); background: var(--marinho); }
 .sobre__grade { display: grid; grid-template-columns: 1fr 1.6fr; gap: 3rem; align-items: start; }
 .sobre__texto { max-width: 38em; font-size: 1.12rem; color: #D7DCE6; }
@@ -171,15 +136,11 @@ section h2 { font-size: clamp(1.9rem, 3.4vw, 2.7rem); font-weight: 600; letter-s
 .valores li { border-top: 2px solid var(--dourado); padding-top: 1.4rem; }
 .valores h3 { font-size: 1.2rem; font-weight: 600; margin-bottom: .6rem; }
 .valores p { color: #BAC2D3; margin: 0; }
-
-/* Espaços para fotos: se a foto existir, ela cobre o espaço; se não, aparece o aviso */
 .foto { position: relative; margin: 0; overflow: hidden; border-radius: 0; background: #101A30; }
 .foto picture { position: absolute; inset: 0; }
-/* a foto aparece suavemente quando termina de carregar */
 .foto img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 1; opacity: 0; transition: opacity .9s ease; }
 .foto.carregada.na-tela img { opacity: 1; }
-.foto--banner img, .foto--tela img { opacity: 1; transition: none; }   /* banner e foto do contêiner aparecem direto, sem surgir aos poucos */
-/* enquanto carrega: só um brilho suave, sem texto */
+.foto--banner img, .foto--tela img { opacity: 1; transition: none; }   
 .foto::before {
   content: ""; position: absolute; inset: 0;
   background: linear-gradient(100deg, transparent 30%, rgba(197, 160, 89, .08) 50%, transparent 70%);
@@ -187,7 +148,6 @@ section h2 { font-size: clamp(1.9rem, 3.4vw, 2.7rem); font-weight: 600; letter-s
 }
 .foto.carregada::before, .foto.sem-foto::before { display: none; }
 @keyframes carregando { from { background-position: 120% 0; } to { background-position: -120% 0; } }
-/* o aviso com nome e tamanho só aparece se a foto não existir */
 .foto__vazia {
   position: absolute; inset: 0; display: none; flex-direction: column; align-items: center; justify-content: center;
   gap: .35rem; padding: 1.25rem; text-align: center;
@@ -197,15 +157,13 @@ section h2 { font-size: clamp(1.9rem, 3.4vw, 2.7rem); font-weight: 600; letter-s
 .foto__rotulo { color: var(--dourado-claro); font-weight: 600; font-size: .95rem; }
 .foto__arquivo { color: #8F97A8; font-size: .8rem; word-break: break-all; }
 .foto--faixa { aspect-ratio: 12 / 5; margin-top: 3.5rem; }
-.foto--tela { border-radius: 0; width: 100%; aspect-ratio: 16 / 9; }  /* foto inteira, de borda a borda */
+.foto--tela { border-radius: 0; width: 100%; aspect-ratio: 16 / 9; }  
 .foto--tela .foto__vazia { border: 0; }
 .foto--produto { aspect-ratio: 4 / 3; margin-bottom: 1.6rem; background: #E6E7EC; }
 .foto--produto .foto__vazia { border-color: rgba(18, 35, 84, .25); }
 .foto--produto .foto__rotulo { color: var(--marinho); }
 .foto--produto .foto__arquivo { color: var(--grafite); }
 .foto--produto .produto__desenho { width: 46%; max-width: 200px; margin-bottom: .6rem; }
-
-/* Produtos (fundo claro para dar respiro) */
 .produtos { padding-block: var(--respiro); background: var(--nevoa); color: #3D4350; }
 .produtos h2, .produtos h3 { color: var(--marinho); }
 .produtos__lista { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 5vw, 4.5rem); margin-top: 3.5rem; }
@@ -220,8 +178,6 @@ section h2 { font-size: clamp(1.9rem, 3.4vw, 2.7rem); font-weight: 600; letter-s
 .produto__consulta { margin: 1.5rem 0 0; padding-top: 1.1rem; border-top: 1px solid #D6D8DE; color: var(--grafite); font-size: .98rem; }
 .produto__consulta a { color: var(--marinho); font-weight: 600; text-decoration-color: var(--dourado); text-underline-offset: 4px; white-space: nowrap; }
 .produto__consulta a:hover { color: #8E6C2F; }
-
-/* Como trabalhamos */
 .processo { padding-block: var(--respiro); background: var(--noite); }
 .processo__passos { list-style: none; counter-reset: passo; padding: 0; margin: 3.5rem 0 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem; position: relative; }
 .processo__passos::before {
@@ -239,8 +195,6 @@ section h2 { font-size: clamp(1.9rem, 3.4vw, 2.7rem); font-weight: 600; letter-s
 }
 .processo h3 { font-size: 1.15rem; font-weight: 600; margin-bottom: .5rem; }
 .processo p { margin: 0; color: #AEB6C6; font-size: 1rem; }
-
-/* Contato */
 .contato { padding-block: var(--respiro); background: linear-gradient(160deg, var(--marinho) 0%, var(--noite) 75%); }
 .contato__grade { display: grid; grid-template-columns: 1fr 1.2fr; gap: 3rem; align-items: start; }
 .contato__grade > div p { margin-top: 1rem; max-width: 26em; }
@@ -250,8 +204,6 @@ section h2 { font-size: clamp(1.9rem, 3.4vw, 2.7rem); font-weight: 600; letter-s
 .contato__canais li > .pendente { justify-self: start; }
 .contato__rotulo { color: #8F97A8; font-size: .95rem; }
 .contato__canais a { color: var(--branco); text-decoration-color: var(--dourado); text-underline-offset: 4px; }
-
-/* Rodapé (fundo branco) */
 .rodape { background: var(--branco); color: #4A505C; font-size: .95rem; }
 .rodape__grade { display: grid; grid-template-columns: 1.5fr 1fr 1.3fr 1fr; gap: 2.5rem; padding-block: 4rem 3rem; }
 .rodape__marca img { width: 230px; margin-bottom: 1.2rem; }
@@ -265,18 +217,12 @@ section h2 { font-size: clamp(1.9rem, 3.4vw, 2.7rem); font-weight: 600; letter-s
 .rodape__base-grade { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem 2rem; padding-block: 1.4rem; font-size: .85rem; color: var(--grafite); }
 .rodape__base p { margin: 0; }
 .rodape__lema { color: #8E6C2F; font-weight: 500; }
-
-/* ---------- Computador: mesma proporção do celular ----------
-   O banner é um detalhe abaixo do cabeçalho, não a tela inteira; a headline aparece logo em seguida. */
 @media (min-width: 761px) {
   .banner { aspect-ratio: auto; height: clamp(150px, 22vh, 230px); }
   .hero { min-height: clamp(440px, calc(100vh - 340px), 620px); padding-block: 3.25rem; }
-  /* planeta grande, cortado embaixo e à direita, como no celular */
   .hero__orbita { width: min(68vw, 950px); right: max(-22vw, -310px); top: auto; bottom: max(-26vw, -365px); transform: none; }
   .foto--produto { aspect-ratio: 16 / 10; }
 }
-
-/* ---------- Telas menores ---------- */
 @media (max-width: 960px) {
   .hero { align-items: flex-start; min-height: 0; padding-bottom: 52vw; }
   .hero__orbita { width: 118vw; right: -44vw; top: auto; bottom: -40vw; transform: none; }
@@ -298,7 +244,6 @@ section h2 { font-size: clamp(1.9rem, 3.4vw, 2.7rem); font-weight: 600; letter-s
   .hero__acoes .botao { padding: .85rem 1.15rem; font-size: .93rem; white-space: nowrap; }
   .topo__barra { height: 72px; }
   .topo__marca img { width: 190px; }
-  /* botão: três linhas que viram um X */
   .topo__menu-botao {
     position: relative; z-index: 30;
     display: grid; place-items: center; width: 44px; height: 44px;
@@ -313,8 +258,6 @@ section h2 { font-size: clamp(1.9rem, 3.4vw, 2.7rem); font-weight: 600; letter-s
   .topo__menu-botao[aria-expanded="true"] .topo__menu-icone { background: transparent; }
   .topo__menu-botao[aria-expanded="true"] .topo__menu-icone::before { top: 0; transform: rotate(45deg); }
   .topo__menu-botao[aria-expanded="true"] .topo__menu-icone::after { top: 0; transform: rotate(-45deg); }
-
-  /* painel que entra da direita para a esquerda */
   .topo__nav {
     position: fixed; top: 0; right: 0; bottom: 0; z-index: 20;
     width: min(82vw, 340px);
@@ -340,8 +283,6 @@ section h2 { font-size: clamp(1.9rem, 3.4vw, 2.7rem); font-weight: 600; letter-s
   .topo__nav.aberto a:nth-child(3) { transition-delay: .22s; }
   .topo__nav.aberto a:nth-child(4) { transition-delay: .27s; }
   .topo__nav .topo__contato { margin-top: 1.5rem; width: auto; padding: .75rem 1.4rem; border-bottom: 1px solid rgba(197, 160, 89, .6); }
-
-  /* fundo escurecido atrás do painel */
   .menu-fundo {
     position: fixed; inset: 0; z-index: 15; background: rgba(5, 9, 18, .6);
     opacity: 0; visibility: hidden; transition: opacity .35s ease, visibility 0s linear .35s;
@@ -352,10 +293,7 @@ section h2 { font-size: clamp(1.9rem, 3.4vw, 2.7rem); font-weight: 600; letter-s
   .produto__dados div, .contato__canais li { grid-template-columns: 1fr; gap: .15rem; }
   .rodape__grade { grid-template-columns: 1fr; gap: 2rem; padding-block: 3rem 2rem; }
 }
-
 }
-
-/* Links legais no rodapé */
 .rodape__legal { display: flex; flex-wrap: wrap; gap: .6rem; }
 .rodape__legal a {
   display: inline-flex; align-items: center; gap: .55rem;
@@ -376,8 +314,6 @@ section h2 { font-size: clamp(1.9rem, 3.4vw, 2.7rem); font-weight: 600; letter-s
 @media (max-width: 760px) {
   .rodape__legal { flex-direction: column; align-items: stretch; width: 100%; }
 }
-
-/* Páginas de termos, privacidade e cookies */
 .legal__voltar { color: var(--dourado); text-decoration: none; font-weight: 500; font-size: .95rem; border: 1px solid rgba(197, 160, 89, .6); padding: .55rem 1.1rem; border-radius: 999px; }
 .legal__voltar:hover { background: var(--dourado); color: var(--noite); }
 .legal { background: var(--nevoa); color: #3D4350; padding-block: clamp(3rem, 7vw, 5.5rem); }
