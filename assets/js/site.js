@@ -1,20 +1,11 @@
-/* Tyguan · comportamentos do site
-   Todo o JavaScript fica em arquivos próprios (nada escrito dentro do HTML),
-   o que permite uma política de segurança (CSP) que bloqueia scripts injetados. */
 (function () {
-  // ano atual no rodapé
   var ano = document.getElementById('ano');
   if (ano) ano.textContent = new Date().getFullYear();
-
-  // e-mails montados só no navegador: robôs que varrem o HTML atrás de endereços não os encontram
   document.querySelectorAll('a.email[data-u][data-d]').forEach(function (a) {
     var end = a.dataset.u + '@' + a.dataset.d;
     a.href = 'mailto:' + end;
     a.textContent = end;
   });
-
-  // fotos: aparecem suavemente ao carregar; se faltarem, mostra o aviso do espaço
-  // As fotos surgem suavemente (fade in) quando chegam à tela; as do banner e a do contêiner aparecem direto.
   var vigia = 'IntersectionObserver' in window ? new IntersectionObserver(function (itens) {
     itens.forEach(function (it) { if (it.isIntersecting) { it.target.classList.add('na-tela'); vigia.unobserve(it.target); } });
   }, { rootMargin: '0px 0px -10% 0px' }) : null;
@@ -27,9 +18,6 @@
     if (img.complete) { img.naturalWidth ? ok() : falhou(); }
     else { img.addEventListener('load', ok); img.addEventListener('error', falhou); }
   });
-
-
-  // menu no celular: painel que desliza da direita
   var botao = document.querySelector('.topo__menu-botao');
   var menu = document.getElementById('menu');
   var fundo = document.querySelector('.menu-fundo');
@@ -47,9 +35,6 @@
   addEventListener('keydown', function (e) { if (e.key === 'Escape') abrirMenu(false); });
   addEventListener('resize', function () { if (innerWidth > 760) abrirMenu(false); });
 })();
-
-/* Banner com 3 fotos: troca a cada 4 s com transição de opacidade, pontinhos, setas que aparecem ao tocar
-   (somem após 3 s) ou com o mouse em cima, e arrastar para os lados. */
 (function () {
   var banner = document.querySelector('.banner');
   if (!banner) return;
@@ -57,7 +42,6 @@
   var pontos = banner.querySelectorAll('.banner__pontos button');
   var total = slides.length, atual = 0, timer = null, timerSetas = null;
   var INTERVALO = 4000, SETAS = 3000;
-
   function ir(i) {
     atual = (i + total) % total;
     pontos.forEach(function (p, k) { p.setAttribute('aria-selected', String(k === atual)); });
@@ -74,12 +58,9 @@
     clearTimeout(timerSetas);
     timerSetas = setTimeout(function () { banner.classList.remove('setas-visiveis'); }, SETAS);
   }
-
   banner.querySelector('.banner__seta--ant').addEventListener('click', function () { ir(atual - 1); iniciar(); mostrarSetas(); });
   banner.querySelector('.banner__seta--prox').addEventListener('click', function () { ir(atual + 1); iniciar(); mostrarSetas(); });
   pontos.forEach(function (p, k) { p.addEventListener('click', function () { ir(k); iniciar(); }); });
-
-  // arrastar (dedo ou mouse): a contagem para enquanto segura e volta ao soltar
   var x0 = 0, y0 = 0, dx = 0, segurando = false, horizontal = null;
   banner.addEventListener('pointerdown', function (e) {
     if (e.target.closest('button')) return;
@@ -110,23 +91,15 @@
   }
   addEventListener('pointerup', soltar);
   addEventListener('pointercancel', soltar);
-
-  // teclado: setas do teclado trocam a foto quando o banner está em foco; o foco pausa a troca automática
   banner.addEventListener('keydown', function (e) {
     if (e.key === 'ArrowRight') { ir(atual + 1); }
     if (e.key === 'ArrowLeft') { ir(atual - 1); }
   });
   banner.addEventListener('focusin', parar);
   banner.addEventListener('focusout', function () { setTimeout(iniciar, 0); });
-
-  // não troca enquanto a aba está escondida
   document.addEventListener('visibilitychange', function () { document.hidden ? parar() : iniciar(); });
-
   ir(0); iniciar();
 })();
-
-// Links internos (menu e botões): rolagem suave feita pelo próprio site, quadro a quadro.
-// Não depende da rolagem suave do navegador, que alguns computadores desligam.
 (function () {
   var raiz = document.documentElement, animacao = null;
   function topoDe(alvo) {
@@ -149,7 +122,6 @@
     }
     animacao = requestAnimationFrame(passo);
   }
-  // se a pessoa girar a roda do mouse ou tocar na tela, a animação para
   ['wheel', 'touchstart'].forEach(function (ev) {
     window.addEventListener(ev, function () { if (animacao) { cancelAnimationFrame(animacao); animacao = null; raiz.style.scrollBehavior = ''; } }, { passive: true });
   });
@@ -167,10 +139,6 @@
     if (rolavel) rolarAte(topoDe(alvo)); else alvo.scrollIntoView({ behavior: 'smooth', block: 'start' });
   });
 })();
-
-// Ao entrar no site, a página abre sempre no começo (faixa de boas-vindas e banner).
-// Nada rola sozinho: o navegador não volta para a posição anterior e um endereço com #seção
-// só é seguido quando a pessoa veio de um clique dentro do próprio site.
 (function () {
   try { if ('scrollRestoration' in history) history.scrollRestoration = 'manual'; } catch (erro) { /* sem histórico */ }
   var veioDoSite = false;
@@ -180,7 +148,6 @@
   }
   if (!location.hash) {
     window.scrollTo(0, 0);
-    // se algo empurrou a página durante o carregamento e a pessoa ainda não mexeu, volta ao começo
     window.addEventListener('load', function () {
       if (!location.hash && window.pageYOffset > 0 && !document.documentElement.dataset.rolou) window.scrollTo(0, 0);
     });
